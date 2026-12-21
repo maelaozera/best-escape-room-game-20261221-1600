@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Moonlens Observatory — an escape room</title>
+<meta name="description" content="One locked observatory, three locks, and every clue hiding in plain sight. A hand-drawn canvas escape room.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0e1c; }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center;
+           background: radial-gradient(120% 90% at 50% 0%, #16203f 0%, #0a0e1c 62%, #05070f 100%); }
+  #game { display: block; touch-action: none; cursor: pointer;
+          box-shadow: 0 30px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(214,178,106,.25); border-radius: 6px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+            clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" tabindex="0"
+    aria-label="The Moonlens Observatory escape room. Click objects to examine them, or press Tab to move between hotspots and Enter to interact."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<!-- Everything is drawn and sounded by the modules under src/; no image, font or audio file is loaded. -->
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
